@@ -1,631 +1,1426 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<title>Valley Mat – Book Tractors & Farm Vehicles on WhatsApp</title>
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="description" content="Book tractors, sprayers, and farm transport on WhatsApp in minutes. Valley Mat connects Kashmir farmers with nearby vehicles and drivers for ploughing, spraying, and harvest transport." />
-<meta name="theme-color" content="#1F3D2E" />
-<link rel="icon" href="9079.jpeg" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800;900&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8" />
+  <title>Valley Mat – Book Tractors &amp; Farm Vehicles on WhatsApp | Kashmir</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Book tractors, orchard sprayers, and harvest transport on WhatsApp in minutes. Valley Mat connects Kashmir farmers with verified local drivers in Baramulla, Sopore, and Pattan." />
+  <meta name="theme-color" content="#062c1e" />
+  <link rel="icon" href="9079.jpeg" />
 
-<style>
-  /* ============ TOKENS ============ */
-  :root{
-    --pine:#1F3D2E;
-    --pine-dark:#13261B;
-    --rust:#B5451B;
-    --rust-dark:#8C3614;
-    --saffron:#D79921;
-    --walnut:#5B3A29;
-    --paper:#EAE7D6;
-    --paper-deep:#DEDAC4;
-    --snow:#FBFAF5;
-    --ink:#1C1A14;
-    --ink-soft:#4A463C;
-    --line:rgba(28,26,20,0.16);
-    --font-display:'Bitter',Georgia,serif;
-    --font-body:'Work Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-  }
+  <!-- Professional Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;scroll-behavior:auto !important;}
-  }
+  <style>
+    /* ==========================================================================
+       1. THEME VARIABLES & TEXTURE SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-base: #f4f7f5;
+      --bg-surface: #ffffff;
+      --pine-950: #041f15;
+      --pine-900: #073323;
+      --pine-800: #0d4a34;
+      --emerald-500: #10b981;
+      --emerald-400: #34d399;
+      --amber-500: #f59e0b;
+      --amber-400: #fbbf24;
+      --text-main: #0f1f18;
+      --text-muted: #4b6358;
+      --border-subtle: rgba(13, 74, 52, 0.14);
+      --shadow-card: 0 18px 40px -12px rgba(4, 31, 21, 0.10);
+      --shadow-elevated: 0 25px 60px -15px rgba(4, 31, 21, 0.25);
+    }
 
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:var(--font-body);
-    background:var(--paper);
-    color:var(--ink);
-    line-height:1.6;
-    overflow-x:hidden;
-    position:relative;
-  }
-  img{max-width:100%;display:block}
-  a{color:inherit}
-  :focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  /* continuous ambient valley-pattern background, behind everything */
-  .valley-backdrop{
-    position:fixed;
-    inset:0;
-    z-index:-1;
-    background:var(--paper);
-    overflow:hidden;
-  }
-  .valley-backdrop svg{
-    position:absolute;
-    bottom:0;
-    left:0;
-    width:220%;
-    height:40%;
-    min-height:280px;
-    opacity:0.5;
-    animation:driftPattern 70s linear infinite;
-  }
-  @keyframes driftPattern{
-    from{transform:translateX(0)}
-    to{transform:translateX(-50%)}
-  }
+    html {
+      scroll-behavior: smooth;
+    }
 
-  h1,h2,h3{font-family:var(--font-display);line-height:1.08;color:var(--ink)}
-  h1{font-weight:800;font-size:clamp(32px,5vw,50px)}
-  h2{font-weight:800;font-size:clamp(26px,3.6vw,34px);margin-bottom:10px}
-  h3{font-weight:700;font-size:19px}
-  .lead{font-size:16px;color:var(--ink-soft);max-width:60ch}
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
 
-  section{max-width:1160px;margin:0 auto;padding:68px 22px}
+    h1, h2, h3, .brand-name, .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.025em;
+    }
 
-  /* ============ HEADER ============ */
-  header{
-    position:sticky;top:0;z-index:100;
-    background:rgba(251,250,245,0.92);
-    backdrop-filter:blur(10px);
-    border-bottom:2px solid var(--walnut);
-  }
-  .nav-inner{
-    max-width:1160px;margin:0 auto;padding:12px 22px;
-    display:flex;align-items:center;justify-content:space-between;
-  }
-  .brand{display:flex;align-items:center;gap:12px}
-  .brand-logo{
-    width:46px;height:46px;border-radius:10px;overflow:hidden;
-    border:2px solid var(--pine);background:var(--snow);
-  }
-  .brand-name{
-    font-family:var(--font-display);font-weight:800;font-size:20px;letter-spacing:0.01em;color:var(--pine);
-  }
-  nav{display:flex;align-items:center}
-  nav a{
-    color:var(--ink-soft);font-size:15px;margin-left:22px;text-decoration:none;font-weight:600;
-    position:relative;padding-bottom:3px;
-  }
-  nav a::after{
-    content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--rust);
-    transition:width 0.25s ease;
-  }
-  nav a:hover::after{width:100%}
+    /* Tactile Topographic Contour + Fine Grain Texture Layer */
+    .texture-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(245, 158, 11, 0.07) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30 Q 30 15, 60 30 T 120 30 M0 70 Q 30 55, 60 70 T 120 70 M0 110 Q 30 95, 60 110 T 120 110' fill='none' stroke='%230d4a34' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E");
+    }
 
-  /* ============ HERO ============ */
-  .hero{padding:40px 22px 10px}
-  .hero-scene{
-    position:relative;max-width:1160px;margin:0 auto;
-    border-radius:18px;overflow:hidden;
-    height:min(50vw,320px);
-    min-height:220px;
-    border:3px solid var(--walnut);
-    box-shadow:0 18px 0 -8px rgba(28,26,20,0.12);
-  }
-  .hero-scene svg{position:absolute;inset:0;width:100%;height:100%}
-  .hero-badge{
-    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-    text-align:center;z-index:3;
-  }
-  .hero-badge .stamp{
-    display:inline-block;
-    border:3px solid var(--snow);
-    border-radius:50%;
-    width:132px;height:132px;
-    display:flex;align-items:center;justify-content:center;
-    transform:rotate(-6deg);
-  }
-  .hero-badge .stamp-inner{
-    font-family:var(--font-display);
-    color:var(--snow);
-    font-weight:800;
-    font-size:15px;
-    line-height:1.25;
-    letter-spacing:0.02em;
-  }
-  .hero-badge .stamp-inner small{display:block;font-family:var(--font-body);font-weight:600;font-size:10.5px;margin-top:4px;opacity:0.9}
+    /* Subtle Film Grain Overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
 
-  .hero-copy{
-    display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;
-    max-width:1160px;margin:38px auto 0;
-  }
-  .tag-line{
-    display:inline-flex;align-items:center;gap:8px;
-    background:var(--snow);border:2px solid var(--pine);border-radius:999px;
-    padding:6px 16px;font-size:13px;font-weight:600;color:var(--pine);
-  }
-  .tag-dot{width:8px;height:8px;border-radius:50%;background:var(--rust)}
-  .hero-copy h1{margin:16px 0 14px}
-  .hero-list{list-style:none;margin-top:20px;display:grid;gap:9px}
-  .hero-list li{display:flex;gap:10px;font-size:15px;color:var(--ink)}
-  .hero-list li::before{content:'';flex:0 0 18px;height:18px;margin-top:3px;
-    background:var(--pine);
-    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6L9 17l-5-5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
-    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6L9 17l-5-5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
-  }
+    /* ==========================================================================
+       2. SCROLL-DRIVEN FLOATING GRAPHICS (UP, DOWN, LEFT, RIGHT)
+       ========================================================================== */
+    .scroll-graphics-stage {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
 
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    font-family:var(--font-body);font-weight:700;font-size:15px;
-    padding:13px 26px;border-radius:8px;text-decoration:none;cursor:pointer;
-    border:2px solid var(--ink);
-    transition:transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .btn-stamp{
-    background:var(--rust);color:var(--snow);border-color:var(--rust-dark);
-    box-shadow:0 6px 0 var(--rust-dark);
-  }
-  .btn-stamp:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--rust-dark)}
-  .btn-stamp:active{transform:translateY(6px);box-shadow:0 0 0 var(--rust-dark)}
-  .btn-outline{
-    background:transparent;color:var(--pine);border-color:var(--pine);
-  }
-  .btn-outline:hover{background:var(--pine);color:var(--snow)}
-  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+    .parallax-graphic {
+      position: absolute;
+      will-change: transform;
+      transition: transform 0.08s linear;
+    }
 
-  .social-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-  .social-chip{
-    display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;
-    padding:7px 13px;border-radius:999px;text-decoration:none;border:1.5px solid var(--line);
-    background:var(--snow);color:var(--ink-soft);
-  }
-  .social-chip:hover{border-color:var(--pine);color:var(--pine)}
+    /* Top-left drifting contour badge */
+    .pg-left {
+      top: 22%;
+      left: -30px;
+      width: 180px;
+      opacity: 0.16;
+      color: var(--pine-800);
+    }
 
-  .hero-photo{position:relative;border-radius:14px;overflow:hidden;border:3px solid var(--walnut)}
-  .hero-photo img{width:100%;height:300px;object-fit:cover}
-  .hero-photo-tag{
-    position:absolute;left:14px;bottom:14px;right:14px;
-    background:rgba(28,26,20,0.88);color:var(--snow);
-    border-radius:10px;padding:10px 14px;font-size:12.5px;
-    display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  }
-  .hero-photo-tag b{font-family:var(--font-display)}
+    /* Mid-right drifting orchard wheel/gear */
+    .pg-right {
+      top: 48%;
+      right: -40px;
+      width: 210px;
+      opacity: 0.14;
+      color: var(--emerald-500);
+    }
 
-  /* ============ REVEAL ============ */
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity 0.7s ease,transform 0.7s ease}
-  .reveal.in{opacity:1;transform:translateY(0)}
+    /* Floating leaf/seedling rising up */
+    .pg-up {
+      bottom: 14%;
+      left: 8%;
+      width: 90px;
+      opacity: 0.22;
+      color: var(--amber-500);
+    }
 
-  /* ============ SECTION HEADS ============ */
-  .section-head{max-width:70ch;margin-bottom:30px}
+    /* Floating terrain marker moving down */
+    .pg-down {
+      top: 16%;
+      right: 10%;
+      width: 110px;
+      opacity: 0.18;
+      color: var(--pine-800);
+    }
 
-  /* ============ FULL PHOTO BAND ============ */
-  .photo-band{border-radius:16px;overflow:hidden;border:3px solid var(--walnut);margin:0 0 34px}
-  .photo-band img{width:100%;height:280px;object-fit:cover}
+    /* Scroll Progress Tractor Track Bar */
+    .scroll-track-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald-500), var(--amber-400));
+      z-index: 200;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+    }
 
-  /* ============ LABEL CARDS (info panels) ============ */
-  .label-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-bottom:40px}
-  .label-card{
-    background:var(--snow);border:2px solid var(--walnut);border-radius:10px;
-    padding:20px 22px;position:relative;
-  }
-  .label-card::before{
-    content:'';position:absolute;top:-2px;left:22px;right:22px;height:2px;
-    background:repeating-linear-gradient(90deg,var(--walnut) 0 8px,transparent 8px 16px);
-  }
-  .label-card h3{color:var(--pine);margin-bottom:8px}
-  .label-card p{font-size:13.5px;color:var(--ink-soft)}
+    /* ==========================================================================
+       3. NAVIGATION HEADER
+       ========================================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(244, 247, 245, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
 
-  /* ============ FEATURES ============ */
-  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
-  .feature{
-    background:var(--snow);border:2px solid var(--line);border-radius:12px;padding:24px;
-    transition:transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .feature:hover{transform:translateY(-5px);border-color:var(--pine);box-shadow:0 10px 0 -4px var(--walnut)}
-  .feature-badge{
-    width:54px;height:54px;border-radius:50%;
-    border:2px solid var(--walnut);
-    display:flex;align-items:center;justify-content:center;
-    margin-bottom:14px;color:var(--pine);
-  }
-  .feature-badge svg{width:28px;height:28px}
-  .feature h3{margin-bottom:6px}
-  .feature p{font-size:13.5px;color:var(--ink-soft)}
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-  /* ============ PROCESS / ROUTE ============ */
-  .route{position:relative;margin:36px 0}
-  .route-line{
-    position:absolute;top:34px;left:6%;right:6%;height:3px;
-    background:repeating-linear-gradient(90deg,var(--walnut) 0 10px,transparent 10px 20px);
-    z-index:0;
-  }
-  .route-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;position:relative;z-index:1}
-  .route-step{text-align:center}
-  .route-num{
-    width:68px;height:68px;border-radius:50%;margin:0 auto 14px;
-    background:var(--pine);color:var(--snow);border:3px solid var(--snow);
-    outline:2px solid var(--pine);
-    display:flex;align-items:center;justify-content:center;
-    font-family:var(--font-display);font-weight:800;font-size:26px;
-  }
-  .route-step h3{margin-bottom:6px}
-  .route-step p{font-size:13.5px;color:var(--ink-soft);max-width:28ch;margin:0 auto}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
 
-  /* ============ CTA STRIP ============ */
-  .cta-strip{
-    background:var(--pine);color:var(--snow);border-radius:16px;
-    padding:28px 30px;display:flex;align-items:center;justify-content:space-between;
-    flex-wrap:wrap;gap:18px;margin:36px 0 0;
-    border:3px solid var(--pine-dark);
-  }
-  .cta-strip h3{color:var(--snow);font-size:21px}
-  .cta-strip p{font-size:13.5px;color:rgba(251,250,245,0.8);margin-top:4px}
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--emerald-500);
+      background: var(--pine-900);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-  /* ============ CONTACT ============ */
-  .contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px}
-  .contact-card{
-    background:var(--snow);border:2px solid var(--walnut);border-radius:14px;padding:26px;
-  }
-  .contact-card h3{color:var(--pine);margin-bottom:12px}
-  .contact-card a.link{
-    color:var(--rust);font-weight:700;text-decoration:none;display:block;margin-bottom:8px;
-  }
-  .contact-card a.link:hover{text-decoration:underline}
-  .contact-list{list-style:none;color:var(--ink-soft);font-size:13.5px;display:grid;gap:4px;margin:10px 0 14px}
-  .contact-list li::before{content:'— ';color:var(--rust)}
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-  footer{
-    background:var(--pine-dark);color:rgba(251,250,245,0.75);
-    text-align:center;padding:26px 20px;font-size:12.5px;margin-top:10px;
-  }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
 
-  /* ============ FLOATING NUDGES ============ */
-  .nudge-stack{
-    position:fixed;right:16px;bottom:16px;z-index:120;
-    display:flex;flex-direction:column;gap:10px;max-width:250px;
-  }
-  .nudge{
-    background:var(--ink);color:var(--snow);border-radius:12px;
-    padding:12px 14px;font-size:12px;border:2px solid var(--saffron);
-    box-shadow:0 10px 24px rgba(0,0,0,0.3);
-    opacity:0;transform:translateY(30px);
-    animation:nudgeIn 0.6s ease forwards;
-  }
-  .nudge:nth-child(1){animation-delay:0.6s}
-  .nudge:nth-child(2){animation-delay:1.3s}
-  @keyframes nudgeIn{to{opacity:1;transform:translateY(0)}}
-  .nudge strong{display:block;font-family:var(--font-display);margin-bottom:2px;font-size:13px}
-  .nudge button{
-    margin-top:8px;border:none;background:var(--saffron);color:var(--ink);
-    font-weight:700;padding:5px 12px;border-radius:999px;font-size:11px;cursor:pointer;
-  }
-  .nudge-close{
-    position:absolute;top:6px;right:8px;background:none;border:none;color:rgba(251,250,245,0.6);
-    font-size:14px;cursor:pointer;padding:2px 4px;
-  }
-  .nudge{position:relative}
+    .brand-name {
+      font-weight: 700;
+      color: var(--pine-950);
+      font-size: 20px;
+      line-height: 1.1;
+    }
 
-  /* ============ RESPONSIVE ============ */
-  @media (max-width:860px){
-    .hero-copy{grid-template-columns:1fr;text-align:left}
-    .hero-photo{order:-1}
-    .contact-grid{grid-template-columns:1fr}
-    nav a{display:none}
-    .route-line{display:none}
-  }
-  @media (max-width:560px){
-    section{padding:48px 18px}
-    .nudge-stack{left:14px;right:14px;max-width:none}
-  }
-</style>
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--pine-800);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--pine-900);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      background: var(--pine-900);
+      color: #ffffff !important;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px !important;
+      box-shadow: 0 6px 16px rgba(7, 51, 35, 0.22);
+    }
+
+    .nav-cta:hover {
+      background: var(--pine-800);
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION WITH VIDEO EFFECTS & KASHMIR VECTOR SILHOUETTE
+       ========================================================================== */
+    section {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .hero {
+      padding-top: 24px;
+      padding-bottom: 72px;
+    }
+
+    /* Cinematic Video Banner */
+    .hero-video-showcase {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: var(--pine-950);
+      box-shadow: var(--shadow-elevated);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      margin-bottom: 42px;
+    }
+
+    .hero-video-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.52;
+      filter: contrast(1.1) saturate(1.15);
+      animation: kenBurns 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.09) translate(-1.5%, -1%); }
+    }
+
+    /* Video Scanline & Atmospheric Vignette */
+    .video-vignette {
+      position: absolute;
+      inset: 0;
+      background: 
+        linear-gradient(180deg, rgba(4, 31, 21, 0.45) 0%, rgba(4, 31, 21, 0.88) 100%),
+        radial-gradient(circle at 75% 25%, rgba(16, 185, 129, 0.22), transparent 55%);
+      z-index: 1;
+    }
+
+    /* Layered Kashmir Valley SVG Silhouette at Bottom of Video */
+    .valley-silhouette {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 110px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-banner-content {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: #ffffff;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(4, 31, 21, 0.72);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      backdrop-filter: blur(10px);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald-400);
+      margin-bottom: 14px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-400);
+      box-shadow: 0 0 12px var(--emerald-400);
+      animation: pulseRing 1.8s infinite;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    .hero-banner-content h1 {
+      font-size: clamp(32px, 4.6vw, 52px);
+      font-weight: 700;
+      line-height: 1.08;
+      max-width: 820px;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-banner-content h1 span {
+      color: var(--amber-400);
+    }
+
+    .hero-banner-sub {
+      margin-top: 12px;
+      font-size: 15px;
+      color: #d1fae5;
+      max-width: 600px;
+      opacity: 0.92;
+    }
+
+    /* Hero Main Grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-headline {
+      font-size: clamp(28px, 3.6vw, 40px);
+      color: var(--pine-950);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .lead {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border-subtle);
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--pine-950);
+    }
+
+    .check-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--pine-800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #16a34a 0%, #0d4a34 100%);
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(13, 74, 52, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(13, 74, 52, 0.38);
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--pine-950);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 6px 18px rgba(4, 31, 21, 0.06);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--pine-800);
+      transform: translateY(-2px);
+    }
+
+    .social-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      color: var(--pine-900);
+      transition: all 0.2s;
+    }
+
+    .social-pill:hover {
+      border-color: var(--emerald-500);
+      transform: translateY(-1px);
+    }
+
+    /* Interactive WhatsApp Dispatch Card (Replaces redundant image) */
+    .dispatch-card {
+      background: var(--pine-950);
+      color: #f8fafc;
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow-elevated);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dispatch-card::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+
+    .dispatch-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .dispatch-header h3 {
+      font-size: 18px;
+      color: #ffffff;
+    }
+
+    .dispatch-status {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--emerald-400);
+      background: rgba(16, 185, 129, 0.15);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #a7f3d0;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--emerald-400);
+    }
+
+    .form-control option {
+      background: var(--pine-950);
+      color: #ffffff;
+    }
+
+    .dispatch-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mini-stat {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 16px;
+      color: var(--amber-400);
+    }
+
+    .mini-stat span {
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    /* ==========================================================================
+       5. SERVICES & CUSTOM VECTOR GRAPHICS
+       ========================================================================== */
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--pine-800);
+      background: rgba(16, 185, 129, 0.14);
+      padding: 5px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(26px, 3.4vw, 36px);
+      color: var(--pine-950);
+      margin-bottom: 10px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 22px;
+    }
+
+    .service-card {
+      background: var(--bg-surface);
+      border-radius: 22px;
+      padding: 26px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-elevated);
+      border-color: var(--emerald-500);
+    }
+
+    .service-svg-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--pine-900), var(--pine-800));
+      color: var(--amber-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 22px rgba(7, 51, 35, 0.22);
+    }
+
+    .service-card h3 {
+      font-size: 19px;
+      color: var(--pine-950);
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Dark Value Banner with Animated Terrain Grid */
+    .value-panels {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    .value-panel {
+      background: linear-gradient(145deg, var(--pine-950), var(--pine-900));
+      color: #f8fafc;
+      padding: 24px;
+      border-radius: 20px;
+      border: 1px solid rgba(52, 211, 153, 0.2);
+      box-shadow: var(--shadow-card);
+    }
+
+    .value-panel h3 {
+      font-size: 17px;
+      color: var(--amber-400);
+      margin-bottom: 8px;
+    }
+
+    .value-panel p {
+      font-size: 13.5px;
+      color: #d1fae5;
+      opacity: 0.9;
+    }
+
+    /* ==========================================================================
+       6. PROCESS STEPS WITH ANIMATED CONNECTOR GRAPHIC
+       ========================================================================== */
+    .process-wrapper {
+      position: relative;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+
+    .step-card {
+      background: var(--bg-surface);
+      border-radius: 22px;
+      padding: 28px 24px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--pine-900);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+
+    .step-card h3 {
+      font-size: 18px;
+      color: var(--pine-950);
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Video-Effect CTA Strip */
+    .cta-video-strip {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      padding: 34px 32px;
+      margin-top: 32px;
+      background: var(--pine-950);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      box-shadow: var(--shadow-elevated);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+
+    .cta-video-strip video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .cta-video-strip > div, .cta-video-strip > a {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ==========================================================================
+       7. OWNERS & CONTACT SECTION
+       ========================================================================== */
+    .owners-section {
+      background: linear-gradient(180deg, rgba(13, 74, 52, 0.04) 0%, rgba(13, 74, 52, 0.09) 100%);
+      border-radius: 32px;
+      border: 1px solid var(--border-subtle);
+      padding: 48px 36px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .contact-card {
+      background: var(--bg-surface);
+      border-radius: 22px;
+      padding: 30px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .contact-card h3 {
+      font-size: 20px;
+      color: var(--pine-950);
+      margin-bottom: 12px;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    .contact-detail a {
+      color: var(--pine-800);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .contact-detail a:hover {
+      text-decoration: underline;
+    }
+
+    .reg-list {
+      list-style: none;
+      margin: 14px 0 20px;
+    }
+
+    .reg-list li {
+      padding: 6px 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reg-list li::before {
+      content: '→';
+      color: var(--emerald-500);
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       8. DIRECTIONAL SCROLL REVEAL ANIMATIONS (UP, DOWN, LEFT, RIGHT)
+       ========================================================================== */
+    [data-reveal] {
+      opacity: 0;
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    [data-reveal="up"]    { transform: translateY(45px); }
+    [data-reveal="down"]  { transform: translateY(-45px); }
+    [data-reveal="left"]  { transform: translateX(-55px); }
+    [data-reveal="right"] { transform: translateX(55px); }
+
+    [data-reveal].is-revealed {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    /* ==========================================================================
+       9. COMPACT FLOATING ASSISTANT STRIP & FOOTER
+       ========================================================================== */
+    .floating-dock {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 265px;
+    }
+
+    .dock-card {
+      background: rgba(4, 31, 21, 0.94);
+      backdrop-filter: blur(14px);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.35);
+      font-size: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      animation: dockSlideIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .dock-close {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      margin-left: auto;
+      line-height: 1;
+    }
+
+    .dock-btn {
+      display: inline-block;
+      margin-top: 6px;
+      background: var(--emerald-500);
+      color: var(--pine-950);
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 11px;
+    }
+
+    @keyframes dockSlideIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      background: var(--pine-950);
+      color: #94a3b8;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 13px;
+      border-top: 1px solid rgba(52, 211, 153, 0.15);
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 920px) {
+      .hero-grid, .process-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .check-grid {
+        grid-template-columns: 1fr;
+      }
+      nav a:not(.nav-cta) {
+        display: none;
+      }
+      .owners-section {
+        padding: 32px 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-video-showcase {
+        height: 270px;
+      }
+      .floating-dock {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        max-width: none;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<div class="valley-backdrop">
-  <svg viewBox="0 0 1600 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0,300 L0,160 L80,110 L160,170 L240,90 L320,150 L400,70 L480,140 L560,100 L640,180 L720,120 L800,160 L880,300 Z" fill="#1F3D2E" opacity="0.14"/>
-    <path d="M800,300 L800,160 L880,110 L960,170 L1040,90 L1120,150 L1200,70 L1280,140 L1360,100 L1440,180 L1520,120 L1600,160 L1600,300 Z" fill="#1F3D2E" opacity="0.14"/>
-    <g fill="#5B3A29" opacity="0.18">
-      <circle cx="60" cy="260" r="7"/><circle cx="110" cy="260" r="7"/><circle cx="160" cy="260" r="7"/>
-      <circle cx="210" cy="260" r="7"/><circle cx="260" cy="260" r="7"/><circle cx="310" cy="260" r="7"/>
-      <circle cx="360" cy="260" r="7"/><circle cx="410" cy="260" r="7"/><circle cx="460" cy="260" r="7"/>
-      <circle cx="510" cy="260" r="7"/><circle cx="560" cy="260" r="7"/><circle cx="610" cy="260" r="7"/>
-      <circle cx="860" cy="260" r="7"/><circle cx="910" cy="260" r="7"/><circle cx="960" cy="260" r="7"/>
-      <circle cx="1010" cy="260" r="7"/><circle cx="1060" cy="260" r="7"/><circle cx="1110" cy="260" r="7"/>
-      <circle cx="1160" cy="260" r="7"/><circle cx="1210" cy="260" r="7"/><circle cx="1260" cy="260" r="7"/>
-      <circle cx="1310" cy="260" r="7"/><circle cx="1360" cy="260" r="7"/><circle cx="1410" cy="260" r="7"/>
-    </g>
-  </svg>
-</div>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-track-bar" id="scrollBar"></div>
 
-<header>
-  <div class="nav-inner">
-    <div class="brand">
-      <div class="brand-logo"><img src="9079.jpeg" alt="Valley Mat logo"></div>
-      <div class="brand-name">Valley Mat</div>
-    </div>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#services">Services</a>
-      <a href="#farmers">For Farmers</a>
-      <a href="#owners">For Owners</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
+  <!-- Tactile Texture & Grain Layers -->
+  <div class="texture-canvas" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
 
-<section class="hero" id="home">
-  <div class="hero-scene">
-    <svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-      <rect width="1000" height="400" fill="#BFE3D6"/>
-      <g class="clouds">
-        <ellipse cx="150" cy="70" rx="60" ry="18" fill="#F7F5EE" opacity="0.8"/>
-        <ellipse cx="200" cy="60" rx="45" ry="16" fill="#F7F5EE" opacity="0.8"/>
-        <ellipse cx="760" cy="50" rx="70" ry="20" fill="#F7F5EE" opacity="0.7"/>
-        <ellipse cx="820" cy="62" rx="40" ry="14" fill="#F7F5EE" opacity="0.7"/>
-      </g>
-      <path d="M0,400 L0,210 L90,150 L170,230 L260,120 L350,200 L430,100 L520,190 L610,130 L700,220 L800,150 L900,210 L1000,180 L1000,400 Z" fill="#2F5A41"/>
-      <path d="M0,400 L0,280 L120,230 L240,300 L360,220 L480,290 L600,230 L720,300 L840,240 L1000,290 L1000,400 Z" fill="#1F3D2E"/>
-      <g class="orchard-rows" fill="#143022">
-        <circle cx="60" cy="372" r="10"/><circle cx="110" cy="372" r="10"/><circle cx="160" cy="372" r="10"/><circle cx="210" cy="372" r="10"/>
-        <circle cx="610" cy="372" r="10"/><circle cx="660" cy="372" r="10"/><circle cx="710" cy="372" r="10"/><circle cx="760" cy="372" r="10"/><circle cx="810" cy="372" r="10"/><circle cx="860" cy="372" r="10"/><circle cx="910" cy="372" r="10"/>
-      </g>
-      <g class="tractor-travel">
-        <g transform="translate(0,350)">
-          <rect x="0" y="-18" width="26" height="16" rx="2" fill="#B5451B"/>
-          <rect x="22" y="-28" width="12" height="12" rx="2" fill="#D79921"/>
-          <circle cx="6" cy="0" r="8" fill="#1C1A14"/>
-          <circle cx="30" cy="0" r="5" fill="#1C1A14"/>
-        </g>
-      </g>
+  <!-- Scroll-Driven Directional Graphics (Move Up, Down, Left, Right on Scroll) -->
+  <div class="scroll-graphics-stage" aria-hidden="true">
+    <!-- Moves LEFT on scroll -->
+    <svg class="parallax-graphic pg-left" id="gfxLeft" viewBox="0 0 200 200" fill="none">
+      <circle cx="100" cy="100" r="85" stroke="currentColor" stroke-width="2" stroke-dasharray="8 8"/>
+      <circle cx="100" cy="100" r="55" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M20 100H180M100 20V180" stroke="currentColor" stroke-width="1"/>
     </svg>
-    <div class="hero-badge">
-      <div class="stamp">
-        <div class="stamp-inner">VALLEY<br>MAT<small>est. Kashmir</small></div>
+
+    <!-- Moves RIGHT on scroll -->
+    <svg class="parallax-graphic pg-right" id="gfxRight" viewBox="0 0 220 220" fill="none">
+      <polygon points="110,15 200,65 200,155 110,205 20,155 20,65" stroke="currentColor" stroke-width="2"/>
+      <polygon points="110,45 170,80 170,140 110,175 50,140 50,80" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6"/>
+    </svg>
+
+    <!-- Moves UP on scroll -->
+    <svg class="parallax-graphic pg-up" id="gfxUp" viewBox="0 0 100 100" fill="none">
+      <path d="M50 90V20M50 20L25 45M50 20L75 45" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+
+    <!-- Moves DOWN on scroll -->
+    <svg class="parallax-graphic pg-down" id="gfxDown" viewBox="0 0 120 120" fill="none">
+      <path d="M10 80L45 35L70 65L95 25L115 80H10Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="92" cy="18" r="7" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-inner">
+      <a href="#home" class="brand">
+        <div class="brand-logo">
+          <img src="9079.jpeg" alt="Valley Mat Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<svg width=\'24\' height=\'24\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%2334d399\' stroke-width=\'2.2\'><path d=\'M3 17l6-6 4 4 8-8\'/><path d=\'M17 7h4v4\'/></svg>';">
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">VALLEY MAT</span>
+          <span class="brand-tag">Kashmir Agri-Fleet</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#farmers">For Farmers</a>
+        <a href="#owners">For Owners</a>
+        <a href="#contact">Contact</a>
+        <a href="https://wa.me/916005703514?text=Salaam%20Valley%20Mat%2C%20I%20need%20a%20vehicle%20this%20week." target="_blank" rel="noopener noreferrer" class="nav-cta">Book on WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <!-- Atmospheric Looping Video Showcase -->
+    <div class="hero-video-showcase" data-reveal="down">
+      <video class="hero-video-bg" autoplay muted loop playsinline poster="https://images.pexels.com/photos/2255801/pexels-photo-2255801.jpeg?auto=compress&cs=tinysrgb&w=1600">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-tractor-working-in-the-field-at-sunset-43562-large.mp4" type="video/mp4">
+      </video>
+      <div class="video-vignette"></div>
+
+      <!-- Custom Kashmir Mountain & Orchard Vector Silhouette -->
+      <svg class="valley-silhouette" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path fill="rgba(16, 185, 129, 0.22)" d="M0,95 L180,45 L340,80 L520,25 L720,75 L940,20 L1160,70 L1320,35 L1440,65 L1440,120 L0,120 Z"/>
+        <path fill="#f4f7f5" d="M0,108 Q360,78 720,102 T1440,94 L1440,120 L0,120 Z"/>
+      </svg>
+
+      <div class="hero-banner-content">
+        <div class="live-badge">
+          <span class="pulse-dot"></span>
+          Baramulla • Sopore • Pattan • Live Dispatch
+        </div>
+        <h1>Orchard Machinery &amp; Harvest Transport on <span>WhatsApp</span></h1>
+        <p class="hero-banner-sub">Direct connection between Kashmiri apple growers and verified local tractor, sprayer, and Tata Mobile operators.</p>
       </div>
     </div>
-  </div>
 
-  <div class="hero-copy">
-    <div class="reveal">
-      <span class="tag-line"><span class="tag-dot"></span>Kashmir · tractors in minutes</span>
-      <h1>Get a tractor or Tata Mobile to your orchard this week</h1>
-      <p class="lead">Farmers send one WhatsApp message. Nearby vehicles reply with rate and time — no apps, no forms, just direct chat.</p>
-      <ul class="hero-list">
-        <li>Ploughing, rotavator, land levelling</li>
-        <li>Apple orchard spraying when the weather allows</li>
-        <li>Harvest transport from field to mandi or cold store</li>
-        <li>Local drivers, local rates, no middle talk</li>
-      </ul>
-      <div class="hero-cta">
-        <a class="btn btn-stamp" href="https://wa.me/916005703514?text=Salaam%20Valley%20Mat%2C%20I%20need%20a%20vehicle%20this%20week." target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
-        <a class="btn btn-outline" href="#owners">I have a vehicle</a>
-      </div>
-      <div class="social-row">
-        <a class="social-chip" href="https://chat.whatsapp.com/KuZt4BPI4Ec8H49R5QLqQN" target="_blank" rel="noopener noreferrer">Drivers & Owners Group</a>
-        <a class="social-chip" href="https://www.instagram.com/valleymat?igsh=MXBsNGhubG1kamlnZA==" target="_blank" rel="noopener noreferrer">@valleymat on Instagram</a>
-      </div>
-    </div>
+    <!-- Main Hero Grid -->
+    <div class="hero-grid">
+      <div data-reveal="left">
+        <h2 class="hero-headline">Get a Tractor or Tata Mobile to Your Orchard This Week</h2>
+        <p class="lead">Send one message on WhatsApp. Nearby owners reply directly with transparent local rates and arrival times—no apps, no middlemen.</p>
 
-    <div class="hero-photo reveal">
-      <img src="https://images.pexels.com/photos/2255801/pexels-photo-2255801.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Kashmir apple orchard">
-      <div class="hero-photo-tag">
-        <span><b>Last 30 days</b><br>40+ orchards, 3–5 jobs daily</span>
-        <span><b>Available now</b><br>Tractors · Sprayers · Trolleys</span>
-      </div>
-    </div>
-  </div>
-</section>
+        <div class="check-grid">
+          <div class="check-item">
+            <span class="check-icon">✓</span>
+            <span>Ploughing, rotavator &amp; land leveling</span>
+          </div>
+          <div class="check-item">
+            <span class="check-icon">✓</span>
+            <span>Timely orchard mist &amp; power spraying</span>
+          </div>
+          <div class="check-item">
+            <span class="check-icon">✓</span>
+            <span>Field-to-mandi &amp; cold store transport</span>
+          </div>
+          <div class="check-item">
+            <span class="check-icon">✓</span>
+            <span>Local drivers who know orchard spacing</span>
+          </div>
+        </div>
 
-<section id="services">
-  <div class="section-head reveal">
-    <h2>Services that make you money</h2>
-    <p class="lead">Farmers save time and crop. Owners fill idle hours with paid work. Every booking starts on WhatsApp.</p>
-  </div>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://wa.me/916005703514?text=Salaam%20Valley%20Mat%2C%20I%20need%20a%20vehicle%20this%20week." target="_blank" rel="noopener noreferrer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771z"/></svg>
+            Message on WhatsApp
+          </a>
+          <a class="btn-secondary" href="#owners">Register a Vehicle</a>
+        </div>
 
-  <div class="photo-band reveal">
-    <img src="https://images.pexels.com/photos/2962309/pexels-photo-2962309.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Tractor ploughing Kashmir farmland">
-  </div>
+        <div class="social-pills">
+          <a class="social-pill" href="https://chat.whatsapp.com/KuZt4BPI4Ec8H49R5QLqQN" target="_blank" rel="noopener noreferrer">
+            🟢 Drivers &amp; Owners Group
+          </a>
+          <a class="social-pill" href="https://www.instagram.com/valleymat?igsh=MXBsNGhubG1kamlnZA==" target="_blank" rel="noopener noreferrer">
+            📷 @valleymat Instagram
+          </a>
+        </div>
+      </div>
 
-  <div class="label-row reveal">
-    <div class="label-card">
-      <h3>From mountain fields to mandi</h3>
-      <p>Early ploughing, season spraying, and harvest transport arrive in the right week, so work never waits on a tractor.</p>
-    </div>
-    <div class="label-card">
-      <h3>WhatsApp instead of phone hunt</h3>
-      <p>One message reaches multiple nearby owners. See rates, choose a driver, confirm a time — all in the same chat.</p>
-    </div>
-    <div class="label-card">
-      <h3>Local drivers, local care</h3>
-      <p>Operators who know Kashmiri terrain, kachha roads, and orchard spacing work carefully around your trees.</p>
-    </div>
-  </div>
+      <!-- Interactive WhatsApp Quick-Quote Builder -->
+      <div class="dispatch-card" data-reveal="right">
+        <div class="dispatch-header">
+          <h3>Instant WhatsApp Booking</h3>
+          <span class="dispatch-status">● Avg Reply: 6 mins</span>
+        </div>
 
-  <div class="features reveal">
-    <div class="feature">
-      <div class="feature-badge">
-        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="20" width="16" height="12" rx="1.5"/><circle cx="13" cy="36" r="6"/><circle cx="34" cy="36" r="4.5"/><path d="M22 24h9l5 8h-4"/><path d="M20 16h6v4h-6z"/></svg>
-      </div>
-      <h3>Tractor work</h3>
-      <p>Ploughing, rotavator, land levelling, and trolley work for orchards and open fields.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-badge">
-        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8c6 6 8 11 8 15a8 8 0 1 1-16 0c0-4 2-9 8-15z"/><path d="M24 31v9"/><path d="M14 44h20"/></svg>
-      </div>
-      <h3>Orchard spraying</h3>
-      <p>Power sprayers and mist blowers for apple trees, timed around the weather window.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-badge">
-        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="18" width="22" height="14" rx="1.5"/><path d="M26 22h9l6 6v4h-15z"/><circle cx="13" cy="36" r="4.5"/><circle cx="33" cy="36" r="4.5"/></svg>
-      </div>
-      <h3>Harvest transport</h3>
-      <p>Tractors, Tata mobiles, and trucks to move crates from trees to mandi or cold storage.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-badge">
-        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 42 15v18L24 42 6 33V15z"/><path d="M6 15 24 24 42 15"/><path d="M24 24v18"/></svg>
-      </div>
-      <h3>Material supply</h3>
-      <p>Sand, gravel, fertiliser, and spray material delivered without losing your whole day.</p>
-    </div>
-  </div>
-</section>
+        <div class="form-group">
+          <label for="villageInput">Your Village / Area</label>
+          <input type="text" id="villageInput" class="form-control" placeholder="e.g., Sopore, Pattan, Baramulla..." />
+        </div>
 
-<section id="farmers">
-  <div class="section-head reveal">
-    <h2>For farmers: a 3-step booking</h2>
-    <p class="lead">No app, no login — just one WhatsApp message and a machine slot for your field.</p>
-  </div>
+        <div class="form-group">
+          <label for="serviceSelect">Work Type Needed</label>
+          <select id="serviceSelect" class="form-control">
+            <option value="Tractor Ploughing / Rotavator">Tractor Ploughing / Rotavator</option>
+            <option value="Apple Orchard Power Spraying">Apple Orchard Power Spraying</option>
+            <option value="Harvest Crate Transport (Tata Mobile / Truck)">Harvest Crate Transport (Tata Mobile / Truck)</option>
+            <option value="Fertilizer / Sand / Material Supply">Fertilizer / Sand / Material Supply</option>
+          </select>
+        </div>
 
-  <div class="photo-band reveal">
-    <img src="https://images.pexels.com/photos/2341290/pexels-photo-2341290.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Tractor working in a Kashmir field">
-  </div>
+        <div class="form-group">
+          <label for="dayInput">Preferred Day</label>
+          <input type="text" id="dayInput" class="form-control" placeholder="e.g., Tomorrow morning / This Friday" />
+        </div>
 
-  <div class="route reveal">
-    <div class="route-line"></div>
-    <div class="route-grid">
-      <div class="route-step">
-        <div class="route-num">1</div>
-        <h3>Send WhatsApp details</h3>
-        <p>Village name, work type — ploughing, spraying, transport — and the day or time you prefer.</p>
-      </div>
-      <div class="route-step">
-        <div class="route-num">2</div>
-        <h3>See rates from nearby vehicles</h3>
-        <p>Registered owners close to your village reply with rate and availability.</p>
-      </div>
-      <div class="route-step">
-        <div class="route-num">3</div>
-        <h3>Machine arrives, work gets done</h3>
-        <p>The driver reaches your orchard, finishes the job, and you pay once you're satisfied.</p>
+        <button type="button" id="sendCustomWa" class="btn-primary" style="width: 100%; margin-top: 6px;">
+          Send Booking Details to WhatsApp →
+        </button>
+
+        <div class="dispatch-stats">
+          <div class="mini-stat">
+            <strong>40+ Orchards</strong>
+            <span>Served in last 30 days</span>
+          </div>
+          <div class="mini-stat">
+            <strong>3–5 Jobs/Day</strong>
+            <span>Active fleet across North Kashmir</span>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="cta-strip reveal">
-    <div>
-      <h3>Need a vehicle this week?</h3>
-      <p>Tap below to send a ready-made message. Replies usually arrive within minutes.</p>
+  <!-- Services Section -->
+  <section id="services">
+    <div class="section-header" data-reveal="up">
+      <span class="eyebrow">Machinery &amp; Fleet</span>
+      <h2>Services Built Around Kashmir's Crop Calendar</h2>
+      <p class="lead">Farmers protect narrow weather windows. Vehicle owners turn idle hours into steady daily earnings.</p>
     </div>
-    <a class="btn btn-stamp" style="border-color:var(--saffron);background:var(--saffron);color:var(--ink);box-shadow:0 6px 0 #a87714" href="https://wa.me/916005703514?text=Salaam%20Valley%20Mat%2C%20I%20need%20a%20vehicle%20this%20week." target="_blank" rel="noopener noreferrer">Send WhatsApp now</a>
-  </div>
-</section>
 
-<section id="owners">
-  <div class="section-head reveal">
-    <h2>For owners & drivers</h2>
-    <p class="lead">Turn idle time into steady daily income. Jobs come straight to your WhatsApp.</p>
-  </div>
-
-  <div class="photo-band reveal">
-    <img src="https://images.pexels.com/photos/2058132/pexels-photo-2058132.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Farm vehicles ready for work in Kashmir">
-  </div>
-
-  <div class="route reveal">
-    <div class="route-line"></div>
-    <div class="route-grid">
-      <div class="route-step">
-        <div class="route-num">1</div>
-        <h3>Register free on WhatsApp</h3>
-        <p>Send your name, village, and vehicle type. Tractors, sprayers, Tata mobiles, and trucks all welcome.</p>
+    <div class="services-grid">
+      <div class="service-card" data-reveal="left">
+        <div class="service-svg-box">
+          <!-- Custom Tractor SVG -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="2"/><path d="M5 14V8h7l2 4h5v5h-2"/><path d="M10 17h5"/>
+          </svg>
+        </div>
+        <h3>Tractor &amp; Tiller Work</h3>
+        <p>Deep ploughing, rotavator soil prep, bund making, and orchard leveling tailored for narrow tree rows.</p>
       </div>
-      <div class="route-step">
-        <div class="route-num">2</div>
-        <h3>Get job alerts near you</h3>
-        <p>Valley Mat forwards farmer jobs from your area — you choose which ones to accept.</p>
+
+      <div class="service-card" data-reveal="up">
+        <div class="service-svg-box">
+          <!-- Custom Sprayer SVG -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v4"/><path d="M8 6h8v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V6z"/><path d="M16 10l5-2"/><path d="M21 6v4"/>
+          </svg>
+        </div>
+        <h3>Orchard Power Spraying</h3>
+        <p>High-pressure mist blowers and tractor-mounted sprayers dispatched rapidly before rain windows close.</p>
       </div>
-      <div class="route-step">
-        <div class="route-num">3</div>
-        <h3>Drive, work, get paid</h3>
-        <p>Complete the work and receive payment directly from the farmer once the job is done.</p>
+
+      <div class="service-card" data-reveal="down">
+        <div class="service-svg-box">
+          <!-- Custom Transport Truck SVG -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="6" width="15" height="10" rx="2"/><path d="M16 10h4l3 3v3h-7v-6z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+        </div>
+        <h3>Harvest &amp; Mandi Transport</h3>
+        <p>Tata Mobiles, trolleys, and light trucks to haul apple boxes safely from orchard gates to Sopore/Parimpora mandi or CA stores.</p>
       </div>
-    </div>
-  </div>
 
-  <div style="text-align:center;margin-top:30px" class="reveal">
-    <a class="btn btn-stamp" style="font-size:16px;padding:15px 36px" href="https://wa.me/916005703514?text=Salaam%20Valley%20Mat%2C%20I%20want%20to%20register%20my%20vehicle." target="_blank" rel="noopener noreferrer">Register my vehicle on WhatsApp</a>
-    <div class="social-row" style="justify-content:center;margin-top:16px">
-      <a class="social-chip" href="https://chat.whatsapp.com/KuZt4BPI4Ec8H49R5QLqQN" target="_blank" rel="noopener noreferrer">Drivers & Owners Group</a>
-      <a class="social-chip" href="https://www.instagram.com/valleymat?igsh=MXBsNGhubG1kamlnZA==" target="_blank" rel="noopener noreferrer">Follow @valleymat</a>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="section-head reveal">
-    <h2>Contact & support</h2>
-    <p class="lead">Serving Baramulla, Sopore, Pattan, and nearby villages. WhatsApp-first support so you never wait on a call.</p>
-  </div>
-
-  <div class="contact-grid reveal">
-    <div class="contact-card">
-      <h3>Book machinery</h3>
-      <p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:10px">Send: village name + work type + date / time.</p>
-      <a class="link" href="https://wa.me/916005703514" target="_blank" rel="noopener noreferrer">+91 60057 03514</a>
-      <p style="font-size:13px;color:var(--ink-soft)">Hours: 8 AM – 7 PM daily</p>
-      <div class="social-row" style="margin-top:14px">
-        <a class="social-chip" href="https://chat.whatsapp.com/KuZt4BPI4Ec8H49R5QLqQN" target="_blank" rel="noopener noreferrer">Drivers & Owners Group</a>
-        <a class="social-chip" href="https://www.instagram.com/valleymat?igsh=MXBsNGhubG1kamlnZA==" target="_blank" rel="noopener noreferrer">@valleymat Instagram</a>
+      <div class="service-card" data-reveal="right">
+        <div class="service-svg-box">
+          <!-- Custom Supply Crate SVG -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+        </div>
+        <h3>Agri-Input &amp; Material Delivery</h3>
+        <p>Doorstep delivery of fertilizers, spray drums, sand, and gravel directly to your village without wasting a full day.</p>
       </div>
     </div>
-    <div class="contact-card">
-      <h3>Vehicle registration details</h3>
-      <p style="font-size:13.5px;color:var(--ink-soft)">To register your vehicle, send this on WhatsApp:</p>
-      <ul class="contact-list">
-        <li>Name and village</li>
-        <li>Vehicle type — tractor, sprayer, Tata mobile, truck</li>
-        <li>Areas you cover regularly</li>
-      </ul>
-      <a class="btn btn-stamp" href="https://wa.me/916005703514?text=Vehicle%20registration" target="_blank" rel="noopener noreferrer">Register now on WhatsApp</a>
+
+    <div class="value-panels">
+      <div class="value-panel" data-reveal="left">
+        <h3>From Mountain Fields to Mandi</h3>
+        <p>Early ploughing, seasonal spraying, and harvest transport arrive in the exact week your trees need them.</p>
+      </div>
+      <div class="value-panel" data-reveal="up">
+        <h3>WhatsApp Instead of Phone Hunts</h3>
+        <p>One message alerts multiple nearby owners. Compare transparent rates, pick your driver, and lock your slot.</p>
+      </div>
+      <div class="value-panel" data-reveal="right">
+        <h3>Local Operators, Careful Driving</h3>
+        <p>Drivers experienced with Kashmiri kachha tracks, slopes, and high-density orchard spacing protect your roots and branches.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Farmers Section -->
+  <section id="farmers">
+    <div class="section-header" data-reveal="up">
+      <span class="eyebrow">Simple Workflow</span>
+      <h2>For Farmers: 3-Step Booking</h2>
+      <p class="lead">No app downloads. No passwords. Book machinery the same way you message family.</p>
+    </div>
+
+    <div class="process-grid">
+      <div class="step-card" data-reveal="left">
+        <span class="step-num">01</span>
+        <h3>Send WhatsApp Details</h3>
+        <p>Share your village name, work required (ploughing, spraying, or transport), and your preferred day.</p>
+      </div>
+      <div class="step-card" data-reveal="up">
+        <span class="step-num">02</span>
+        <h3>Receive Nearby Quotes</h3>
+        <p>Verified vehicle owners near your village reply with clear rates and exact arrival times.</p>
+      </div>
+      <div class="step-card" data-reveal="right">
+        <span class="step-num">03</span>
+        <h3>Work Completed, Pay Direct</h3>
+        <p>The operator reaches your orchard on schedule. Inspect the work and pay the driver directly.</p>
+      </div>
+    </div>
+
+    <!-- Ambient Video CTA Banner -->
+    <div class="cta-video-strip" data-reveal="up">
+      <video autoplay muted loop playsinline>
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-green-fields-and-trees-42874-large.mp4" type="video/mp4">
+      </video>
+      <div>
+        <h3 style="font-size: 22px; margin-bottom: 4px;">Need a Vehicle in Your Orchard This Week?</h3>
+        <p style="font-size: 14px; color: #d1fae5;">Tap to open a pre-filled WhatsApp chat. Typical response time is under 10 minutes.</p>
+      </div>
+      <a class="btn-primary" href="https://wa.me/916005703514?text=Salaam%20Valley%20Mat%2C%20I%20need%20a%20vehicle%20this%20week." target="_blank" rel="noopener noreferrer">
+        Send WhatsApp Now →
+      </a>
+    </div>
+  </section>
+
+  <!-- Owners Section -->
+  <section id="owners">
+    <div class="owners-section">
+      <div class="section-header" data-reveal="up">
+        <span class="eyebrow">Fleet Partners</span>
+        <h2>For Vehicle Owners &amp; Drivers</h2>
+        <p class="lead">Turn parked hours into steady daily income. Receive verified farmer leads straight on WhatsApp.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="step-card" data-reveal="left">
+          <span class="step-num">01</span>
+          <h3>Register Free on WhatsApp</h3>
+          <p>Message your name, village, and machinery (Tractor, Power Sprayer, Tata Mobile, or Truck).</p>
+        </div>
+        <div class="step-card" data-reveal="down">
+          <span class="step-num">02</span>
+          <h3>Get Local Job Alerts</h3>
+          <p>We route nearby orchard requests to you. Accept only the jobs that fit your schedule and rate.</p>
+        </div>
+        <div class="step-card" data-reveal="right">
+          <span class="step-num">03</span>
+          <h3>Complete Job &amp; Collect 100%</h3>
+          <p>Finish the work cleanly and receive direct payment from the farmer immediately upon completion.</p>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 32px;" data-reveal="up">
+        <a class="btn-primary" href="https://wa.me/916005703514?text=Salaam%20Valley%20Mat%2C%20I%20want%20to%20register%20my%20vehicle." target="_blank" rel="noopener noreferrer">
+          Register My Vehicle on WhatsApp
+        </a>
+        <div class="social-pills" style="justify-content: center;">
+          <a class="social-pill" href="https://chat.whatsapp.com/KuZt4BPI4Ec8H49R5QLqQN" target="_blank" rel="noopener noreferrer">
+            🟢 Join Drivers &amp; Owners WhatsApp Group
+          </a>
+          <a class="social-pill" href="https://www.instagram.com/valleymat?igsh=MXBsNGhubG1kamlnZA==" target="_blank" rel="noopener noreferrer">
+            📷 Follow @valleymat
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="section-header" data-reveal="up">
+      <span class="eyebrow">Support &amp; Dispatch</span>
+      <h2>Contact Valley Mat</h2>
+      <p class="lead">Active across Baramulla, Sopore, Pattan, and surrounding orchard belts. WhatsApp-first dispatch so you never wait on hold.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card" data-reveal="left">
+        <h3>Book Machinery</h3>
+        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">Send: <strong>Village Name + Work Type + Date</strong></p>
+
+        <div class="contact-detail">
+          <span>📱 WhatsApp Dispatch:</span>
+          <a href="https://wa.me/916005703514" target="_blank" rel="noopener noreferrer">+91 60057 03514</a>
+        </div>
+        <div class="contact-detail">
+          <span>🕒 Operating Hours:</span>
+          <span>8:00 AM – 7:00 PM Daily</span>
+        </div>
+        <div class="contact-detail">
+          <span>📍 Coverage:</span>
+          <span>Baramulla, Sopore, Pattan &amp; adjoining villages</span>
+        </div>
+
+        <div class="social-pills" style="margin-top: 20px;">
+          <a class="social-pill" href="https://chat.whatsapp.com/KuZt4BPI4Ec8H49R5QLqQN" target="_blank" rel="noopener noreferrer">🟢 Drivers Group</a>
+          <a class="social-pill" href="https://www.instagram.com/valleymat?igsh=MXBsNGhubG1kamlnZA==" target="_blank" rel="noopener noreferrer">📷 @valleymat</a>
+        </div>
+      </div>
+
+      <div class="contact-card" data-reveal="right">
+        <h3>Driver &amp; Owner Onboarding</h3>
+        <p style="font-size: 14px; color: var(--text-muted);">To list your vehicle in our dispatch network, send:</p>
+        <ul class="reg-list">
+          <li>Your full name and home village</li>
+          <li>Vehicle type (Tractor, Sprayer, Tata Mobile, Truck)</li>
+          <li>Villages &amp; radius you cover regularly</li>
+        </ul>
+        <a class="btn-primary" href="https://wa.me/916005703514?text=Salaam%20Valley%20Mat%2C%20I%20want%20to%20register%20my%20vehicle." target="_blank" rel="noopener noreferrer">
+          Register Now on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © <span id="year"></span> Valley Mat • Connecting Kashmir Farmers &amp; Machinery Operators. All rights reserved.
+  </footer>
+
+  <!-- Dismissible Quick-Action Dock -->
+  <div class="floating-dock" id="floatingDock">
+    <div class="dock-card">
+      <div>
+        <strong style="color: var(--amber-400); display: block; margin-bottom: 2px;">Need a Tractor or Tata Mobile?</strong>
+        <span style="color: #d1fae5;">Message us your village &amp; work type for instant local rates.</span><br>
+        <a class="dock-btn" href="https://wa.me/916005703514?text=Salaam%20Valley%20Mat%2C%20I%20need%20a%20vehicle%20this%20week." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+      </div>
+      <button class="dock-close" onclick="document.getElementById('floatingDock').style.display='none'" aria-label="Close">✕</button>
     </div>
   </div>
-</section>
 
-<footer>
-  © <span id="year"></span> Valley Mat. Serving Kashmir farmers and machinery owners. All rights reserved.
-</footer>
+  <!-- Interactive Scripts: Multi-Directional Scroll Parallax, Reveal & WhatsApp Builder -->
+  <script>
+    // 1. Dynamic Year
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-<div class="nudge-stack" id="nudgeStack">
-  <div class="nudge">
-    <button class="nudge-close" aria-label="Dismiss">✕</button>
-    <strong>Farmer?</strong>
-    Need a tractor or vehicle this week?
-    <button onclick="window.open('https://wa.me/916005703514?text=Salaam%20Valley%20Mat%2C%20I%20need%20a%20vehicle%20this%20week.','_blank')">Tap to message</button>
-  </div>
-  <div class="nudge">
-    <button class="nudge-close" aria-label="Dismiss">✕</button>
-    <strong>Driver or owner?</strong>
-    Register your vehicle and get paid jobs.
-    <button onclick="window.open('https://wa.me/916005703514?text=Salaam%20Valley%20Mat%2C%20I%20want%20to%20register%20my%20vehicle.','_blank')">Join via WhatsApp</button>
-  </div>
-</div>
+    // 2. Intersection Observer for Directional Scroll Reveals (Up, Down, Left, Right)
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
 
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
 
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        observer.unobserve(entry.target);
-      }
+    // 3. Continuous Scroll-Linked Graphics Motion (Left, Right, Up, Down + Progress Bar)
+    const gfxLeft  = document.getElementById('gfxLeft');
+    const gfxRight = document.getElementById('gfxRight');
+    const gfxUp    = document.getElementById('gfxUp');
+    const gfxDown  = document.getElementById('gfxDown');
+    const scrollBar = document.getElementById('scrollBar');
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
+
+      // Update top progress bar
+      if (scrollBar) scrollBar.style.width = `${progress}%`;
+
+      // Move graphics in 4 directions smoothly based on scroll position
+      if (gfxLeft)  gfxLeft.style.transform  = `translate3d(${-scrollY * 0.08}px, ${scrollY * 0.04}px, 0) rotate(${-scrollY * 0.03}deg)`;
+      if (gfxRight) gfxRight.style.transform = `translate3d(${scrollY * 0.09}px, ${-scrollY * 0.05}px, 0) rotate(${scrollY * 0.04}deg)`;
+      if (gfxUp)    gfxUp.style.transform    = `translate3d(0, ${-scrollY * 0.14}px, 0)`;
+      if (gfxDown)  gfxDown.style.transform  = `translate3d(0, ${scrollY * 0.12}px, 0)`;
+    }, { passive: true });
+
+    // 4. Interactive WhatsApp Message Generator
+    document.getElementById('sendCustomWa').addEventListener('click', () => {
+      const village = document.getElementById('villageInput').value.trim() || 'My Village';
+      const service = document.getElementById('serviceSelect').value;
+      const day     = document.getElementById('dayInput').value.trim() || 'This week';
+
+      const message = `Salaam Valley Mat, I want to book a vehicle:\n• Village: ${village}\n• Work: ${service}\n• Preferred Day: ${day}`;
+      const waUrl = `https://wa.me/916005703514?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
     });
-  }, {threshold:0.15});
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-  document.querySelectorAll('.nudge-close').forEach(btn=>{
-    btn.addEventListener('click', ()=> btn.closest('.nudge').remove());
-  });
-</script>
+  </script>
 </body>
 </html>
